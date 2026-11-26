@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Antonio Cordero Caña · Desarrollador Full Stack</title>
+    <meta name="description" content="CV, proyectos y LinkedIn de Antonio Cordero Caña, desarrollador Full Stack.">
+    <meta property="og:title" content="Antonio Cordero Caña">
+    <meta property="og:description" content="CV, proyectos y LinkedIn de Antonio Cordero Caña, desarrollador Full Stack.">
+    <meta name="theme-color" content="#0b1f3a">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b1f3a'/><text x='50%' y='54%' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='28' fill='white'>AC</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --fondo: #eef2f7;
+            --tarjeta: #ffffff;
+            --texto: #0f172a;
+            --suave: #5b6475;
+            --borde: #e2e8f0;
+            --principal: #0b1f3a;
+            --principal-texto: #ffffff;
+            --boton: #f6f8fb;
+            --boton-hover: #edf1f7;
+            --acento: #2563eb;
+            --sap: #0a6ed1;
+            --sombra: 0 20px 50px -20px rgba(15, 23, 42, .25);
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --fondo: #0b1120;
+                --tarjeta: #111a2e;
+                --texto: #e8edf5;
+                --suave: #9aa6ba;
+                --borde: #22304a;
+                --principal: #e8edf5;
+                --principal-texto: #0b1120;
+                --boton: #17223a;
+                --boton-hover: #1d2a46;
+                --acento: #60a5fa;
+                --sap: #4fa3f7;
+                --sombra: 0 20px 50px -20px rgba(0, 0, 0, .6);
+            }
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            min-height: 100vh;
+            font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            background: var(--fondo);
+            color: var(--texto);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 32px 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .tarjeta {
+            width: 100%;
+            max-width: 440px;
+            background: var(--tarjeta);
+            border: 1px solid var(--borde);
+            border-radius: 24px;
+            box-shadow: var(--sombra);
+            overflow: hidden;
+        }
+
+        .cabecera {
+            height: 96px;
+            background:
+                radial-gradient(circle at 20% 0%, rgba(96, 165, 250, .55), transparent 55%),
+                radial-gradient(circle at 90% 100%, rgba(10, 110, 209, .6), transparent 60%),
+                #0b1f3a;
+        }
+
+        .contenido { padding: 0 24px 28px; text-align: center; }
+
+        .foto {
+            width: 112px;
+            height: 112px;
+            margin: -56px auto 14px;
+            border-radius: 50%;
+            border: 4px solid var(--tarjeta);
+            background: #0b1f3a;
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-size: 36px;
+            font-weight: 700;
+            overflow: hidden;
+        }
+        .foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+        h1 { font-size: 24px; font-weight: 700; letter-spacing: -.02em; }
+
+        .rol { margin-top: 6px; font-size: 15px; font-weight: 600; color: var(--acento); }
+
+        .resumen {
+            margin: 12px auto 0;
+            max-width: 340px;
+            font-size: 14px;
+            line-height: 1.55;
+            color: var(--suave);
+        }
+
+        .etiquetas {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            margin: 16px 0 22px;
+        }
+        .etiquetas span {
+            font-size: 12px;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 999px;
+            background: var(--boton);
+            border: 1px solid var(--borde);
+            color: var(--suave);
+        }
+
+        .seccion {
+            margin: 22px 0 10px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--suave);
+            text-align: left;
+        }
+
+        .enlaces { display: grid; gap: 10px; }
+
+        .enlace {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1px solid var(--borde);
+            background: var(--boton);
+            color: var(--texto);
+            text-decoration: none;
+            text-align: left;
+            transition: background .15s, transform .15s;
+        }
+        .enlace:hover { background: var(--boton-hover); transform: translateY(-1px); }
+        .enlace:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+
+        .enlace.principal { background: var(--principal); color: var(--principal-texto); border-color: var(--principal); }
+        .enlace.principal:hover { opacity: .92; }
+        .enlace.principal small { color: inherit; opacity: .75; }
+
+        .icono {
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            background: rgba(37, 99, 235, .12);
+            color: var(--acento);
+        }
+        .principal .icono { background: rgba(255, 255, 255, .16); color: inherit; }
+        .icono.sap { background: rgba(10, 110, 209, .14); color: var(--sap); }
+        .icono svg { width: 20px; height: 20px; }
+
+        .texto { flex: 1; min-width: 0; }
+        .texto strong { display: block; font-size: 15px; font-weight: 600; }
+        .texto small { display: block; margin-top: 2px; font-size: 12.5px; color: var(--suave); }
+
+        .flecha { opacity: .45; font-size: 18px; }
+
+        .fila { display: flex; gap: 10px; }
+        .fila .enlace { flex: 1; min-width: 0; }
+        .whatsapp {
+            width: 58px; flex-shrink: 0; border-radius: 14px;
+            display: grid; place-items: center;
+            background: #25d366; color: #fff; text-decoration: none;
+            transition: transform .15s, opacity .15s;
+        }
+        .whatsapp:hover { opacity: .9; transform: translateY(-1px); }
+        .whatsapp:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+        .whatsapp svg { width: 26px; height: 26px; }
+
+        footer { margin-top: 24px; font-size: 12px; color: var(--suave); }
+    </style>
+</head>
+<body>
+    <main class="tarjeta">
+        <div class="cabecera" aria-hidden="true"></div>
+
+        <div class="contenido">
+            <div class="foto">
+                <img src="https://github.com/corderocana.png?size=240" alt="Foto de Antonio Cordero Caña"
+                     onerror="this.parentElement.textContent = 'AC';">
+            </div>
+
+            <h1>Antonio Cordero Caña</h1>
+            <p class="rol">Desarrollador Full Stack</p>
+            <p class="resumen">Técnico Superior en DAW y Máster FP en Inteligencia Artificial y Big Data. Aplicaciones web completas con frontend, backend, bases de datos y APIs REST.</p>
+
+            <div class="etiquetas">
+                <span>React</span><span>Node.js</span><span>JavaScript</span><span>Express</span><span>Laravel</span><span>PostgreSQL</span><span>MySQL</span><span>Docker</span><span>Python</span><span>Java</span>
+            </div>
+
+            <p class="seccion">Currículum</p>
+            <div class="enlaces">
+                <a class="enlace principal" href="../cv/CV-Antonio-Cordero-Cana-FullStack.pdf" download>
+                    <span class="icono">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+                    </span>
+                    <span class="texto"><strong>CV Full Stack</strong><small>Descargar PDF</small></span>
+                </a>
+            </div>
+
+            <p class="seccion">Proyectos</p>
+            <div class="enlaces">
+                <a class="enlace" href="https://github.com/corderocana-dev" target="_blank" rel="noopener">
+                    <span class="icono">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+                    </span>
+                    <span class="texto"><strong>Proyectos en GitHub</strong><small>React, Node.js, Laravel · GitHub</small></span>
+                    <span class="flecha">›</span>
+                </a>
+            </div>
+
+            <p class="seccion">Contacto</p>
+            <div class="enlaces">
+                <a class="enlace" href="https://www.linkedin.com/in/antonio-cordero-cana/" target="_blank" rel="noopener">
+                    <span class="icono">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+                    </span>
+                    <span class="texto"><strong>LinkedIn</strong><small>antonio-cordero-cana</small></span>
+                    <span class="flecha">›</span>
+                </a>
+                <a class="enlace" href="mailto:corderocanaantonio@gmail.com">
+                    <span class="icono">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                    </span>
+                    <span class="texto"><strong>Email</strong><small>corderocanaantonio@gmail.com</small></span>
+                    <span class="flecha">›</span>
+                </a>
+                <div class="fila">
+                    <a class="enlace" href="tel:+34622687858">
+                        <span class="icono">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+                        </span>
+                        <span class="texto"><strong>Teléfono</strong><small>+34 622 687 858</small></span>
+                        <span class="flecha">›</span>
+                    </a>
+                    <a class="whatsapp" href="https://wa.me/34622687858" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" title="WhatsApp">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35ZM12.04 21.5h-.01a9.43 9.43 0 0 1-4.81-1.32l-.34-.2-3.58.94.96-3.49-.23-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.21 4.24-9.45 9.46-9.45 2.53 0 4.9.99 6.69 2.78a9.4 9.4 0 0 1 2.77 6.69c0 5.21-4.24 9.45-9.46 9.45Zm8.05-17.5A11.33 11.33 0 0 0 12.04.66C5.77.66.67 5.76.66 12.03c0 2 .52 3.96 1.52 5.68L.57 23.34l5.77-1.51a11.35 11.35 0 0 0 5.7 1.45h.01c6.27 0 11.37-5.1 11.38-11.37a11.3 11.3 0 0 0-3.33-8.04Z"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <footer>© Antonio Cordero Caña</footer>
+        </div>
+    </main>
+</body>
+</html>
